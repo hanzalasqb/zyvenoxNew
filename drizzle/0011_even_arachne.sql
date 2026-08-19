@@ -1,0 +1,1 @@
+ALTER TABLE `client_users` MODIFY COLUMN `status` varchar(32) NOT NULL DEFAULT 'pending';

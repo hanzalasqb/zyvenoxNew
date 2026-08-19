@@ -1,0 +1,1 @@
+ALTER TABLE `agency_settings` MODIFY COLUMN `estimate_note` text NOT NULL;

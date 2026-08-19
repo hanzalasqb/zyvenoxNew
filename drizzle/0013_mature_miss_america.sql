@@ -1,0 +1,1 @@
+ALTER TABLE `client_assets` ADD `uploaded_by` varchar(16) DEFAULT 'client' NOT NULL;
