@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
 
@@ -19,10 +19,20 @@ function createContext() {
 }
 
 describe("admin.login", () => {
-  it("creates an httpOnly signed session for the supplied hardcoded credentials", async () => {
+  beforeEach(() => {
+    process.env.ADMIN_USERNAME = "test-admin";
+    process.env.ADMIN_PASSWORD = "test-password-for-vitest";
+  });
+
+  afterEach(() => {
+    delete process.env.ADMIN_USERNAME;
+    delete process.env.ADMIN_PASSWORD;
+  });
+
+  it("creates an httpOnly signed session for the credentials configured in the environment", async () => {
     const { ctx, cookies } = createContext();
     const caller = appRouter.createCaller(ctx);
-    const result = await caller.admin.login({ username: "hanzala", password: "hanzala-zyvenox" });
+    const result = await caller.admin.login({ username: "test-admin", password: "test-password-for-vitest" });
     expect(result).toMatchObject({ success: true });
     expect(result.token).toEqual(expect.any(String));
     expect(cookies).toHaveLength(1);
@@ -34,5 +44,13 @@ describe("admin.login", () => {
     const { ctx } = createContext();
     const caller = appRouter.createCaller(ctx);
     await expect(caller.admin.login({ username: "wrong", password: "wrong" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
+  it("disables admin login when no credentials are configured", async () => {
+    delete process.env.ADMIN_USERNAME;
+    delete process.env.ADMIN_PASSWORD;
+    const { ctx } = createContext();
+    const caller = appRouter.createCaller(ctx);
+    await expect(caller.admin.login({ username: "", password: "" })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   });
 });

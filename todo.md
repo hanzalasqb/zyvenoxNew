@@ -6,7 +6,7 @@
 - [x] Implement robust frontend routing and breadcrumb navigation (Home, Services, Projects, Success Rate, About, Contact)
 - [x] Build theme-aware 3D animated canvas background and GPU-accelerated keyframe animations
 - [x] Build public UI components with professional typography, Lucide icons, and light/dark theme support
-- [x] Implement secure hardcoded admin panel at `/admin12-45` with credentials `hanzala` / `hanzala-zyvenox`
+- [x] Implement secure hardcoded admin panel at `/admin12-45` with credentials supplied through the `ADMIN_USERNAME` / `ADMIN_PASSWORD` environment variables
 - [x] Implement local media upload and portfolio visibility toggle in admin panel
 - [x] Add comprehensive SEO metadata, JSON-LD schemas, sitemap.xml, and robots.txt
 - [x] Run tests and verify responsiveness, accessibility, and functionality

@@ -14,7 +14,7 @@ Your AWS RDS MySQL instance (`zyvenox-db`) is running. Since RDS instances do no
 3. In the CloudShell terminal, connect to your RDS instance and create the database [3]:
 
 ```bash
-mysql -h zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com -u zyvenox_app -p
+mysql -h YOUR_RDS_ENDPOINT -u zyvenox_app -p
 ```
 *Enter your database password when prompted, then run:*
 ```sql
@@ -60,8 +60,10 @@ Create or update your production `.env` file [7]:
 
 ```bash
 cat << 'EOF' > .env
-DATABASE_URL=mysql://zyvenox_app:Zyvenox%40123456@zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com:3306/zyvenox_lab
-JWT_SECRET=8b10d9662248cb0c43320d267d982ca78b41ba763744b2fcc73e933fc34c696b
+DATABASE_URL=mysql://DB_USER:URL_ENCODED_DB_PASSWORD@YOUR_RDS_ENDPOINT:3306/zyvenox_lab
+JWT_SECRET=GENERATE_WITH_openssl_rand_hex_32
+ADMIN_USERNAME=choose-an-admin-username
+ADMIN_PASSWORD=choose-a-long-unique-password
 NODE_ENV=production
 PORT=3000
 EOF

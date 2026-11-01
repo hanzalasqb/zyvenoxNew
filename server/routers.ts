@@ -2,7 +2,7 @@ import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { like, eq, and, desc } from "drizzle-orm";
 import { clientUsers, passwordResets, projectBriefActivity, projectBriefs } from "../drizzle/schema";
-import { clearAdminSessionCookie, createAdminToken, setAdminSessionCookie, ADMIN_PASSWORD, ADMIN_USERNAME } from "./adminAuth";
+import { clearAdminSessionCookie, createAdminToken, getAdminCredentials, setAdminSessionCookie, verifyAdminCredentials } from "./adminAuth";
 import {
   addClientQuestion,
   clientOwnsBrief,
@@ -215,10 +215,14 @@ Return ONLY valid JSON.`;
     login: publicProcedure
       .input(z.object({ username: z.string(), password: z.string() }))
       .mutation(async ({ ctx, input }) => {
-        if (input.username !== ADMIN_USERNAME || input.password !== ADMIN_PASSWORD) {
+        const credentials = getAdminCredentials();
+        if (!credentials) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Admin login is not configured. Set ADMIN_USERNAME and ADMIN_PASSWORD." });
+        }
+        if (!verifyAdminCredentials(input.username, input.password)) {
           throw new TRPCError({ code: "UNAUTHORIZED", message: "Invalid administrator credentials." });
         }
-        const token = await createAdminToken();
+        const token = await createAdminToken(credentials.username);
         setAdminSessionCookie(ctx.res, token);
         return { success: true, token } as const;
       }),

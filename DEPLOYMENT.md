@@ -9,6 +9,8 @@ Install Node.js 22, pnpm, and a reachable MySQL-compatible database. From the pr
 ```env
 DATABASE_URL=mysql://DB_USER:URL_ENCODED_DB_PASSWORD@DB_HOST:3306/zyvenox_lab
 JWT_SECRET=GENERATE_A_NEW_VALUE
+ADMIN_USERNAME=choose-an-admin-username
+ADMIN_PASSWORD=choose-a-long-unique-password
 NODE_ENV=development
 PORT=3000
 ```
@@ -49,6 +51,8 @@ Use the same values in the server `.env`:
 ```env
 DATABASE_URL=mysql://DB_USER:URL_ENCODED_DB_PASSWORD@RDS_ENDPOINT:3306/zyvenox_lab
 JWT_SECRET=GENERATE_WITH_openssl_rand_hex_32
+ADMIN_USERNAME=choose-an-admin-username
+ADMIN_PASSWORD=choose-a-long-unique-password
 NODE_ENV=production
 PORT=3000
 ```

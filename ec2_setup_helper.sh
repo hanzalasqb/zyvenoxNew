@@ -18,13 +18,30 @@ if [ -z "$RDS_PASS" ]; then
   exit 1
 fi
 
+read -p "Enter your RDS endpoint (e.g. mydb.xxxxxx.eu-west-1.rds.amazonaws.com): " RDS_ENDPOINT
+if [ -z "$RDS_ENDPOINT" ]; then
+  echo "Error: RDS endpoint cannot be empty."
+  exit 1
+fi
+
+# Admin panel credentials are kept only in .env (never in the source code)
+read -p "Choose an admin username: " ADMIN_USERNAME
+read -s -p "Choose a strong admin password (12+ characters): " ADMIN_PASSWORD
+echo ""
+if [ -z "$ADMIN_USERNAME" ] || [ ${#ADMIN_PASSWORD} -lt 12 ]; then
+  echo "Error: admin username is required and the password must be at least 12 characters."
+  exit 1
+fi
+
 # URL encode special characters in password using node
 ENCODED_PASS=$(node -e "console.log(encodeURIComponent(process.argv[1]))" "$RDS_PASS")
 
 # Write .env file
 cat << EOF > .env
-DATABASE_URL=mysql://zyvenox:${ENCODED_PASS}@zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com:3306/zyvenox_lab
+DATABASE_URL=mysql://zyvenox:${ENCODED_PASS}@${RDS_ENDPOINT}:3306/zyvenox_lab
 JWT_SECRET=${JWT_SECRET}
+ADMIN_USERNAME=${ADMIN_USERNAME}
+ADMIN_PASSWORD=${ADMIN_PASSWORD}
 NODE_ENV=production
 PORT=3000
 EOF

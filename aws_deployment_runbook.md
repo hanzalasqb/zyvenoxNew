@@ -61,8 +61,10 @@ Create or update the production `.env` file in the root of the project on EC2 [5
 
 ```bash
 cat << 'EOF' > .env
-DATABASE_URL=mysql://zyvenox_app:Zyvenox%40123456@zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com:3306/zyvenox_lab
-JWT_SECRET=8b10d9662248cb0c43320d267d982ca78b41ba763744b2fcc73e933fc34c696b
+DATABASE_URL=mysql://DB_USER:URL_ENCODED_DB_PASSWORD@YOUR_RDS_ENDPOINT:3306/zyvenox_lab
+JWT_SECRET=GENERATE_WITH_openssl_rand_hex_32
+ADMIN_USERNAME=choose-an-admin-username
+ADMIN_PASSWORD=choose-a-long-unique-password
 NODE_ENV=production
 PORT=3000
 EOF

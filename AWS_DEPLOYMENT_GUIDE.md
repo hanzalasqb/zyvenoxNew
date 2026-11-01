@@ -107,7 +107,7 @@ For the specific **Zyvenox Lab** project, here are the exact steps to connect yo
 
 1. **Database Connection String Format**:
    ```env
-   DATABASE_URL=mysql://zyvenox_app:Zyvenox%40123456@zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com:3306/zyvenox_lab
+   DATABASE_URL=mysql://DB_USER:URL_ENCODED_DB_PASSWORD@YOUR_RDS_ENDPOINT:3306/zyvenox_lab
    ```
 2. **Apply Migrations**:
    ```bash

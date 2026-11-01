@@ -1,7 +1,7 @@
 # Verification notes
 
 - Admin route `/admin12-45` opened successfully in the preview.
-- Submitted the required credentials `hanzala` / `hanzala-zyvenox`; the console transitioned from the login screen to the Overview dashboard.
+- Submitted the configured admin credentials; the console transitioned from the login screen to the Overview dashboard.
 - The new `Client briefs` navigation entry loaded successfully and displayed the seeded ApexCore brief with status select, private note editor, and Save brief update action.
 - Admin session token persistence is now backed by both the signed cookie and a preview-safe `zyvenox-admin-token` sessionStorage header.
 

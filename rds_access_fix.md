@@ -10,14 +10,14 @@ Your RDS instance master username might be `admin`, `root`, or `zyvenoxdb` inste
 2. Check the **Configuration** tab for **Master username**.
 3. Run the mysql command using that master username:
    ```bash
-   mysql -h zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com -P 3306 -u YOUR_EXACT_MASTER_USERNAME -p --ssl
+   mysql -h YOUR_RDS_ENDPOINT -P 3306 -u YOUR_EXACT_MASTER_USERNAME -p --ssl
    ```
 
 ### Option B: Reset the Master Password
 If you are unsure of the password:
 1. Open **AWS Console → RDS → Databases → zyvenox-db**.
 2. Click **Modify**.
-3. Under **Credentials settings**, enter a new **Master password** (e.g. `Zyvenox@12345`).
+3. Under **Credentials settings**, enter a new **Master password** (use a long, unique password).
 4. Check **Apply immediately**, click **Modify DB instance**, and wait until status returns to **Available**.
 5. Connect with the new password.
 

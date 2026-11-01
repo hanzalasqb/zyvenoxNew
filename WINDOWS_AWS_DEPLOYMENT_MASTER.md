@@ -7,7 +7,7 @@ This master guide provides a step-by-step workflow tailored for Windows develope
 ## Part 1: Connecting Windows Local Environment to AWS RDS MySQL
 
 ### Step 1: Configure AWS RDS Security Group Inbound Rules
-To allow your Windows machine (or AWS deployment environment) to communicate with your RDS instance (`zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com`):
+To allow your Windows machine (or AWS deployment environment) to communicate with your RDS instance (`YOUR_RDS_ENDPOINT`):
 1. Log into the **AWS RDS Console**.
 2. Click on your database `zyvenox-db` and select the attached **VPC Security Group**.
 3. Edit **Inbound Rules** and add a rule:
@@ -17,15 +17,17 @@ To allow your Windows machine (or AWS deployment environment) to communicate wit
 ### Step 2: Test Network Connectivity from Windows PowerShell
 Open **Windows PowerShell** and run a TCP test to verify port `3306` is reachable [1]:
 ```powershell
-Test-NetConnection zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com -Port 3306
+Test-NetConnection YOUR_RDS_ENDPOINT -Port 3306
 ```
 *Ensure `TcpTestSucceeded : True` appears in the output.*
 
 ### Step 3: Configure Environment Variables on Windows
 Create or update your `.env` file in your project root on Windows (`E:\zyvenox-lab-latest\zyvenox-lab\.env`):
 ```env
-DATABASE_URL=mysql://zyvenox_app:Zyvenox%40123456@zyvenox-db.cvgmgam6edov.eu-west-1.rds.amazonaws.com:3306/zyvenox_lab
-JWT_SECRET=ca7413adbfbe3763b1c6d18bae21333f4570600661e344abe6b999d66d7987fa
+DATABASE_URL=mysql://DB_USER:URL_ENCODED_DB_PASSWORD@YOUR_RDS_ENDPOINT:3306/zyvenox_lab
+JWT_SECRET=GENERATE_WITH_openssl_rand_hex_32
+ADMIN_USERNAME=choose-an-admin-username
+ADMIN_PASSWORD=choose-a-long-unique-password
 NODE_ENV=development
 ```
 *(Note: Special characters in passwords, such as `@`, must be URL-encoded as `%40` in connection strings).*
